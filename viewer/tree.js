@@ -101,7 +101,7 @@ function renderCollapsible(key, value, type, depth, isLast, embedded = false) {
   header.appendChild(toggle);
 
   if (key !== null) {
-    header.appendChild(renderKey(key, isArray));
+    header.appendChild(renderKey(key));
     header.appendChild(makeText(": "));
   }
 
@@ -174,8 +174,10 @@ function renderCollapsible(key, value, type, depth, isLast, embedded = false) {
 function renderPrimitive(key, value, type, isLast) {
   const row = createElement("div", "node node-primitive");
 
+  row.appendChild(createElement("span", "toggle-spacer"));
+
   if (key !== null) {
-    row.appendChild(renderKey(key, false));
+    row.appendChild(renderKey(key));
     row.appendChild(makeText(": "));
   }
 
@@ -209,9 +211,9 @@ function renderValue(value, type) {
   return span;
 }
 
-function renderKey(key, isArrayIndex) {
-  const span = createElement("span", isArrayIndex ? "key key-index" : "key");
-  span.textContent = isArrayIndex ? String(key) : JSON.stringify(key);
+function renderKey(key) {
+  const span = createElement("span", "key");
+  span.textContent = String(key);
   return span;
 }
 

@@ -399,7 +399,7 @@ body {
 /* ─── Toggle arrow ──────────────────────────────────────────── */
 .toggle {
   display: inline-block;
-  width: 16px;
+  width: 12px;
   color: var(--text-muted);
   cursor: pointer;
   font-size: 10px;
@@ -410,6 +410,12 @@ body {
 
 .toggle:hover {
   color: var(--accent);
+}
+
+.toggle-spacer {
+  display: inline-block;
+  width: 12px;
+  flex-shrink: 0;
 }
 
 /* ─── Syntax colouring ──────────────────────────────────────── */
